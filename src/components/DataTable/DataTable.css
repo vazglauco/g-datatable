@@ -1,0 +1,325 @@
+.g-datatable {
+  width: 100%;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Container for table scroll */
+.g-datatable-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Table */
+.g-datatable-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Table header */
+.g-datatable-table thead {
+  background-color: #f5f5f5;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.g-datatable-th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  user-select: none;
+}
+
+.g-datatable-th.sortable {
+  cursor: pointer;
+}
+
+.g-datatable-th.sortable:hover {
+  background-color: #ebebeb;
+}
+
+.g-datatable-th.sortable:focus {
+  outline: 2px solid #2196f3;
+  outline-offset: -2px;
+}
+
+.g-datatable-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.g-datatable-sort-icon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #666;
+}
+
+.g-datatable-sort-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background-color: #2196f3;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/* Table body */
+.g-datatable-table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.15s ease;
+}
+
+.g-datatable-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.g-datatable-table tbody tr.selected {
+  background-color: #e3f2fd;
+}
+
+.g-datatable-table tbody tr.selected:hover {
+  background-color: #bbdefb;
+}
+
+.g-datatable-td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Checkbox cell */
+.g-datatable-checkbox-cell {
+  width: 48px;
+  padding: 12px;
+  text-align: center;
+}
+
+.g-datatable-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #2196f3;
+}
+
+.g-datatable-checkbox:focus {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+}
+
+/* Loading state */
+.g-datatable-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+  color: #666;
+}
+
+.g-datatable-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #2196f3;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Empty state */
+.g-datatable-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+  color: #999;
+}
+
+.g-datatable-empty svg {
+  color: #ccc;
+}
+
+.g-datatable-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .g-datatable-container {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .g-datatable-th,
+  .g-datatable-td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .g-datatable-checkbox-cell {
+    width: 40px;
+    padding: 10px 8px;
+  }
+}
+
+/* Column visibility selector */
+.g-datatable-column-selector {
+  position: relative;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin: 8px 16px;
+  z-index: 100;
+}
+
+.g-datatable-column-selector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.g-datatable-column-selector-header h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.g-datatable-column-selector-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #666;
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+}
+
+.g-datatable-column-selector-close:hover {
+  background-color: #f5f5f5;
+}
+
+.g-datatable-column-selector-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.g-datatable-column-selector-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+  user-select: none;
+}
+
+.g-datatable-column-selector-item:hover {
+  background-color: #f5f5f5;
+}
+
+.g-datatable-column-selector-item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #2196f3;
+}
+
+.g-datatable-column-selector-item input[type='checkbox']:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.g-datatable-column-selector-item span {
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+}
+
+.g-datatable-column-selector-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  border-top: 1px solid #e0e0e0;
+  background-color: #f9f9f9;
+}
+
+.g-datatable-button-primary,
+.g-datatable-button-secondary {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.g-datatable-button-primary {
+  background-color: #2196f3;
+  color: #fff;
+}
+
+.g-datatable-button-primary:hover {
+  background-color: #1976d2;
+}
+
+.g-datatable-button-secondary {
+  background-color: transparent;
+  color: #666;
+  border: 1px solid #e0e0e0;
+}
+
+.g-datatable-button-secondary:hover {
+  background-color: #f5f5f5;
+}
+
+/* Print styles */
+@media print {
+  .g-datatable {
+    border: 1px solid #000;
+  }
+
+  .g-datatable-table tbody tr:hover {
+    background-color: transparent;
+  }
+
+  .g-datatable-checkbox {
+    display: none;
+  }
+
+  .g-datatable-column-selector {
+    display: none;
+  }
+}
